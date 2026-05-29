@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Tags -->
+  <title>Di sản Hào hùng - Bộ sưu tập thẻ bài lịch sử Chủ tịch Hồ Chí Minh</title>
+  <meta name="description" content="Trải nghiệm bộ sưu tập thẻ bài lịch sử tương tác 3D độc đáo tôn vinh di sản vĩ đại của Chủ tịch Hồ Chí Minh. Khám phá lịch sử, mở bao thẻ gacha, lật thẻ và giải đố đố vui lịch sử cực hay.">
+  <meta name="keywords" content="Hồ Chí Minh, Thẻ bài lịch sử, Di sản hào hùng, Bác Hồ, Lịch sử Việt Nam, Gacha trading card, 3D holographic">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1. GLOBAL LOADER -->
+  <div id="global-loader">
+    <div class="loader-spinner"></div>
+    <p style="margin-top: 1.5rem; font-family: 'Montserrat', sans-serif; font-size: 0.95rem; letter-spacing: 2px; color: #d4af37; text-transform: uppercase; font-weight: 600;">Đang chuẩn bị thư viện thẻ bài...</p>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+    
+    <!-- 2. ALBUM SCREEN (DEFAULT) -->
+    <main id="album-screen">
+      
+      <!-- HEADER -->
+      <header>
+        <h1 class="main-title" id="web-main-title">Di sản Hào hùng</h1>
+        <p class="subtitle">Hành trình lịch sử Chủ tịch Hồ Chí Minh qua những Thẻ bài Di sản</p>
+      </header>
+
+      <!-- STATISTICS & PROGRESS BAR -->
+      <section class="stats-bar" aria-label="Tiến trình sưu tầm">
+        <div class="stats-info">
+          <span class="stats-label">Số thẻ sưu tầm:</span>
+          <span class="stats-value" id="collected-count">5/15</span>
+        </div>
+        
+        <div class="progress-container">
+          <div class="progress-bar-fill" id="progress-bar-fill" style="width: 33%;"></div>
+        </div>
+        
+        <button class="gacha-trigger-btn" id="btn-open-pack">
+          <span style="display: flex; align-items: center; gap: 0.5rem;">
+            <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            Mở Bao Thẻ Bài (Gacha)
+          </span>
+        </button>
+      </section>
+
+      <!-- SEARCH, FILTER, AND SORTCONTROLS -->
+      <section class="control-bar" aria-label="Bộ lọc và tìm kiếm">
+        <div class="search-wrapper">
+          <input type="text" class="search-input" id="search-input" placeholder="Tìm kiếm thẻ bài, sự kiện..." aria-label="Tìm kiếm thẻ bài">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        
+        <div class="filter-group" id="rarity-filters">
+          <button class="filter-btn active" data-rarity="ALL">TẤT CẢ</button>
+          <button class="filter-btn" data-rarity="SSR">SIÊU HIẾM (SSR)</button>
+          <button class="filter-btn" data-rarity="SR">HIẾM (SR)</button>
+          <button class="filter-btn" data-rarity="R">THƯỜNG (R)</button>
+        </div>
+        
+        <select class="sort-select" id="sort-select" aria-label="Sắp xếp thẻ bài">
+          <option value="CHRONO">Sắp xếp: Dòng thời gian</option>
+          <option value="RARITY">Sắp xếp: Độ quý hiếm</option>
+          <option value="ALPHA">Sắp xếp: Tên thẻ bài (A-Z)</option>
+        </select>
+      </section>
+
+      <!-- CARDS ALBUM GRID -->
+      <section class="album-grid" id="album-grid" aria-label="Danh sách thẻ bài đã sưu tầm">
+        <!-- Dynanically populated via JS -->
+      </section>
+
+    </main>
+
+
+    <!-- 3. GACHA BOOSTER PACK OPENING SCREEN (HIDDEN BY DEFAULT) -->
+    <section id="gacha-screen" class="gacha-screen hidden" aria-label="Màn hình mở bao thẻ bài">
+      
+      <div class="gacha-header">
+        <button class="gacha-back-btn" id="btn-back-album">
+          <svg style="width: 14px; height: 14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Quay lại Thư viện
+        </button>
+      </div>
+
+      <!-- Booster pack wax container -->
+      <div class="gacha-pack-container" id="pack-container">
+        <div class="booster-pack" id="booster-pack">
+          <div class="pack-rip-line" id="rip-line"></div>
+          
+          <div class="pack-brand">Di sản Hào hùng</div>
+          
+          <div class="pack-main-art">
+            <div class="pack-lotus">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8Z"/><path d="M12 7c-1.5 2-2 3.5-2 5.5a2 2 0 0 0 4 0c0-2-.5-3.5-2-5.5Z"/><path d="M12 10.5c-1.5 1-3 2-4.5 2a3 3 0 0 0 3-3.5"/><path d="M12 10.5c1.5 1 3 2 4.5 2a3 3 0 0 0-3-3.5"/></svg>
+            </div>
+          </div>
+          
+          <div class="pack-titles">
+            <h2 class="pack-title-viet">THẺ BÀI DI SẢN</h2>
+            <p class="pack-subtitle-viet">Bộ sưu tập Chủ tịch Hồ Chí Minh</p>
+          </div>
+          
+          <div class="pack-open-hint">Nhấp để mở bao thẻ</div>
+        </div>
+      </div>
+
+      <!-- Dyanmic 3-Card Reveal screen -->
+      <div class="cards-reveal-container hidden" id="cards-reveal-container">
+        <!-- Dynamically loaded 3 face-down cards -->
+      </div>
+
+      <!-- Action buttons -->
+      <div class="gacha-action-buttons hidden" id="gacha-action-buttons">
+        <button class="primary-action-btn" id="btn-open-more">Mở tiếp bao khác</button>
+        <button class="secondary-action-btn" id="btn-reveal-back">Về Bộ sưu tập</button>
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- 4. DETAILED CARD INSPECTOR MODAL -->
+  <dialog id="inspect-modal" class="inspect-modal" aria-label="Xem chi tiết thẻ bài">
+    <div class="modal-content-wrapper">
+      
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Đóng bảng chi tiết">
+        <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <!-- Left Panel: Large visual card rotation -->
+      <div class="modal-left-panel">
+        <div class="inspect-card-render-area" id="inspect-card-render-area">
+          <!-- Dynamically injected large card structure -->
+        </div>
+        
+        <div class="modal-card-actions">
+          <button class="icon-action-btn" id="inspect-btn-flip">
+            <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            Lật Mặt Sau
+          </button>
+          
+          <button class="icon-action-btn" id="inspect-btn-share">
+            <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+            Sao Chép Liên Kết
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Panel: Scrolling historical data & Quiz -->
+      <div class="modal-right-panel">
+        
+        <!-- Main title meta -->
+        <div class="inspect-header">
+          <h2 class="inspect-title" id="inspect-title">KHÔNG CÓ GÌ QUÝ HƠN ĐỘC LẬP TỰ DO</h2>
+          <div class="inspect-meta-stats">
+            <span class="stat-rarity" id="inspect-rarity">HẠNG: SSR</span>
+            <span class="stat-year" id="inspect-year">NĂM: 1966</span>
+          </div>
+        </div>
+
+        <!-- Full historical story -->
+        <div class="history-section">
+          <h4>Bối Cảnh Lịch Sử</h4>
+          <p class="inspect-desc" id="inspect-desc">
+            Trong giai đoạn kháng chiến chống Mỹ diễn ra ác liệt, Hồ Chí Minh khẳng định chân lý nổi tiếng: “Không có gì quý hơn độc lập tự do.” Câu nói thể hiện ý chí kiên cường của dân tộc Việt Nam trước chiến tranh và sự xâm lược từ bên ngoài. Đây không chỉ là lời kêu gọi kháng chiến mà còn trở thành biểu tượng tinh thần, khẳng định rằng độc lập dân tộc và tự do của nhân dân là giá trị thiêng liêng nhất của đất nước.
+          </p>
+        </div>
+
+        <!-- Historical Famous Quote -->
+        <div class="quote-block">
+          <p class="inspect-quote" id="inspect-quote">“Không có gì quý hơn độc lập tự do.”</p>
+        </div>
+
+        <!-- Historical Trivia facts -->
+        <div class="trivia-block">
+          <h4 style="font-size: 0.8rem; font-family: 'Montserrat', sans-serif; color: #d4af37; margin-bottom: 0.25rem;">Bạn có biết?</h4>
+          <p class="inspect-trivia" id="inspect-trivia">Câu nói nổi tiếng này được trích trong Lời kêu gọi đồng bào và chiến sĩ cả nước phát sóng ngày 17/7/1966.</p>
+        </div>
+
+        <!-- Interactive historical Quiz game -->
+        <div class="quiz-section" id="quiz-container">
+          <h4 class="quiz-title">Đố vui lịch sử</h4>
+          <p class="quiz-question" id="quiz-question">Câu nói nổi tiếng này được Bác Hồ kêu gọi trong hoàn cảnh nào?</p>
+          
+          <div class="quiz-answers-grid" id="quiz-answers-grid">
+            <!-- 4 Multiple choice answer buttons dynamic -->
+          </div>
+          
+          <div class="quiz-result-msg hidden" id="quiz-result">
+            Chính xác! Bạn đã hiểu rất rõ về lịch sử đấu tranh cách mạng của Người.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </dialog>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Di sản Hào hùng • Tôn vinh cuộc đời & sự nghiệp Chủ tịch Hồ Chí Minh
+  </footer>
+
+  <!-- Script Engine -->
+  <script src="app.js"></script>
+</body>
+</html>
