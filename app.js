@@ -1,6 +1,6 @@
 /**
  * Ho Chi Minh Trading Card Website - Heritage Cards
- * Dynamic Engine (Gacha, Web Audio Synth, 3D Tilt, Card Album)
+ * Dynamic Engine (Gacha, Web Audio Synth, 3D Tilt, Card Album, Phygital Scan QR)
  */
 
 // 1. CARD DATABASE
@@ -133,7 +133,7 @@ const cardsData = [
     rarity: "R",
     year: "Quê Hương",
     image: "assets/card_7.jpg",
-    preRendered: true,
+    preRendered: false,
     desc: "Làng Sen, quê hương của Hồ Chí Minh tại Nghệ An, là nơi nuôi dưỡng tuổi thơ và hình thành lòng yêu nước của Người. Trong môi trường giàu truyền thống hiếu học và tinh thần chống ngoại xâm, Nguyễn Sinh Cung sớm chứng kiến nỗi khổ của nhân dân dưới ách thực dân phong kiến. Chính quê hương này đã góp phần tạo nên nhân cách giản dị, gần gũi và ý chí cứu nước của Hồ Chí Minh.",
     quote: "Quê hương nghĩa trọng tình thâm...",
     trivia: "Làng Sen (Kim Liên) là quê nội của Bác Hồ, cách làng Chùa (quê ngoại) khoảng 2km.",
@@ -150,7 +150,7 @@ const cardsData = [
     rarity: "R",
     year: "Hoạt Động",
     image: "assets/card_8.jpg",
-    preRendered: true,
+    preRendered: false,
     desc: "Trong thời gian hoạt động tại Pháp, Hồ Chí Minh sử dụng tên gọi Nguyễn Ái Quốc để đấu tranh cho quyền tự do của dân tộc Việt Nam. Cái tên này gắn liền với các bài viết, bài phát biểu tố cáo chế độ thực dân trước dư luận quốc tế. Nguyễn Ái Quốc dần trở thành biểu tượng của phong trào giải phóng dân tộc Việt Nam đầu thế kỷ XX.",
     quote: "Dù có phải đốt cháy cả dãy Trường Sơn cũng phải kiên quyết giành cho được độc lập!",
     trivia: "Cái tên 'Nguyễn Ái Quốc' lần đầu tiên xuất hiện công khai dưới Bản yêu sách 8 điểm năm 1919.",
@@ -172,7 +172,7 @@ const cardsData = [
     rarity: "R",
     year: "1919",
     image: "assets/card_9.jpg",
-    preRendered: true,
+    preRendered: false,
     desc: "Năm 1919, Nguyễn Ái Quốc gửi “Bản yêu sách của nhân dân An Nam” tới Hội nghị Versailles nhằm đòi quyền tự do và bình đẳng cho nhân dân Việt Nam. Dù không được chấp nhận, bản yêu sách đã đánh dấu lần đầu tiên tiếng nói của người Việt xuất hiện trên diễn đàn quốc tế. Sự kiện này cho thấy bước trưởng thành trong tư duy chính trị và tinh thần đấu tranh của Nguyễn Ái Quốc.",
     quote: "Đòi các quyền tự do, bình đẳng, tự quyết tối thiểu cho nhân dân An Nam.",
     trivia: "Bản yêu sách viết bằng tiếng Pháp với tiêu đề 'Revendications du peuple annamite'.",
@@ -189,7 +189,7 @@ const cardsData = [
     rarity: "R",
     year: "1927",
     image: "assets/card_10.jpg",
-    preRendered: true,
+    preRendered: false,
     desc: "Tác phẩm “Đường Kách Mệnh” được Hồ Chí Minh biên soạn nhằm truyền bá lý luận cách mạng cho thanh niên Việt Nam. Nội dung nhấn mạnh vai trò của tổ chức, tinh thần đoàn kết và sự cần thiết của con đường cách mạng vô sản. Đây được xem là một trong những nền tảng tư tưởng đầu tiên cho cách mạng Việt Nam hiện đại.",
     quote: "Cách mệnh trước hết phải có cái gì? Trước hết phải có đảng cách mệnh...",
     trivia: "Tác phẩm tập hợp các bài giảng của Người tại Quảng Châu (Trung Quốc) cho các học viên Thanh niên Cách mạng Đồng chí Hội.",
@@ -206,9 +206,9 @@ const cardsData = [
     rarity: "R",
     year: "1930",
     image: "assets/card_11.jpg",
-    preRendered: true,
+    preRendered: false,
     desc: "Năm 1930, Hồ Chí Minh chủ trì hội nghị hợp nhất các tổ chức cộng sản để thành lập Đảng Cộng sản Việt Nam. Sự kiện này chấm dứt tình trạng khủng hoảng về đường lối cứu nước kéo dài nhiều năm ở Việt Nam. Từ đây, cách mạng Việt Nam có lực lượng lãnh đạo thống nhất và đường lối rõ ràng hơn.",
-    quote: "Đảng Cộng sản Việt Nam là nhân tố quyết định mọi thắng lợi của cách mạng Việt Nam.",
+    quote: "Đang Cộng sản Việt Nam là nhân tố quyết định mọi thắng lợi của cách mạng Việt Nam.",
     trivia: "Hội nghị thành lập Đảng được tổ chức bí mật tại bán đảo Cửu Long (Hồng Kông) vào đầu năm 1930.",
     quiz: {
       question: "Hội nghị thành lập Đảng được tổ chức tại địa điểm nào?",
@@ -264,7 +264,7 @@ const cardsData = [
     image: "assets/card_14.jpg",
     preRendered: false,
     desc: "Hồ Chí Minh xem “cần, kiệm, liêm, chính” là phẩm chất quan trọng của người cán bộ cách mạng. Người nhấn mạnh rằng cán bộ phải chăm chỉ lao động, sống giản dị, trong sạch và đặt lợi ích tập thể lên trên lợi ích cá nhân. Tư tưởng này góp phần xây dựng chuẩn mực đạo đức cho xã hội và vẫn còn nguyên giá trị hiện nay.",
-    quote: "Cần, Kiệm, Liêm, Chính là bốn đức tính của con người. Thiếu một đức thì không thành người.",
+    quote: "Cần, Kiệm, Liêm, Chính là bồn đức tính của con người. Thiếu một đức thì không thành người.",
     trivia: "Người ví 4 phẩm chất Cần, Kiệm, Liêm, Chính như bốn mùa của đất trời và bốn phương của vũ trụ.",
     quiz: {
       question: "Bác Hồ ví bốn phẩm chất Cần Kiệm Liêm Chính như cái gì của tự nhiên?",
@@ -1021,14 +1021,15 @@ class CardInspector {
     this.btnFlip.addEventListener("click", () => this.toggleFlip());
 
     this.btnShare.addEventListener("click", () => {
-      // Simulate copy link
-      navigator.clipboard.writeText(window.location.href);
+      // Copy current URL containing scan query as sharing link!
+      const shareUrl = window.location.origin + window.location.pathname + `?scan=${this.currentCard.id}`;
+      navigator.clipboard.writeText(shareUrl);
       const originalText = this.btnShare.innerHTML;
-      this.btnShare.innerHTML = `<span>Đã sao chép!</span>`;
+      this.btnShare.innerHTML = `<span>Đã sao chép liên kết quét!</span>`;
       synth.playRareChime();
       setTimeout(() => {
         this.btnShare.innerHTML = originalText;
-      }, 1500);
+      }, 1800);
     });
   }
 
@@ -1095,6 +1096,10 @@ class CardInspector {
       `;
     }
 
+    // Dynamic QR Code link creation
+    const scanUrl = window.location.origin + window.location.pathname + `?scan=${card.id}`;
+    const qrImgSrc = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(shareableGitUrl(card.id))}&color=d4af37&bgcolor=180808`;
+
     wrapper.innerHTML = `
       <div class="card-face card-front">
         ${cardHTML}
@@ -1102,6 +1107,12 @@ class CardInspector {
       </div>
       <div class="card-face card-back">
         <img src="assets/card_back.jpg" alt="Mặt sau thẻ bài" class="card-back-img">
+        <div class="inspect-qr-overlay">
+          <div class="inspect-qr-frame">
+            <img class="inspect-qr-code" src="${qrImgSrc}" alt="QR code để quét nhận thẻ bài">
+          </div>
+          <span class="inspect-qr-title">QUÉT THU THẬP THẺ VẬT LÝ</span>
+        </div>
       </div>
     `;
 
@@ -1178,7 +1189,96 @@ class CardInspector {
 const inspector = new CardInspector();
 
 
-// 7. INITIALIZATION
+// Helper to generate dynamic correct Git URL for QR Code even when deployed on GitHub Pages
+function shareableGitUrl(cardId) {
+  let origin = window.location.origin;
+  let path = window.location.pathname;
+  // If local static file opening
+  if (origin === 'null' || !origin.startsWith('http')) {
+    return `https://1d3n.github.io/HCM_landingpage/?scan=${cardId}`;
+  }
+  return origin + path + `?scan=${cardId}`;
+}
+
+
+// 7. PHYGITAL DYNAMIC QR SCAN DETECTOR
+function showToast(message) {
+  const toast = document.createElement("div");
+  toast.className = "phygital-toast";
+  toast.innerHTML = `
+    <div class="toast-glow"></div>
+    <div class="toast-content">
+      <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <span>${message}</span>
+    </div>
+  `;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.classList.add("show"), 100);
+  
+  setTimeout(() => {
+    toast.classList.remove("show");
+    setTimeout(() => toast.remove(), 500);
+  }, 4500);
+}
+
+function triggerCenterSparkles(rarity) {
+  const x = window.innerWidth / 2;
+  const y = window.innerHeight / 2;
+  // Simulates box coordinates at the center of viewport
+  gacha.triggerSparkles({
+    getBoundingClientRect: () => ({
+      left: x - 5,
+      top: y - 5,
+      width: 10,
+      height: 10
+    })
+  }, rarity);
+}
+
+function detectScanParameter() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const scanIdStr = urlParams.get('scan');
+  
+  if (scanIdStr) {
+    const cardId = parseInt(scanIdStr);
+    const card = cardsData.find(c => c.id === cardId);
+    
+    if (card) {
+      // 1. Collect card locally
+      const isNew = collection.collect(cardId);
+      
+      // 2. Play transition chiming slightly later for screen load
+      setTimeout(() => {
+        // Wake sound context
+        synth.init();
+        
+        // Show congratulations floating toast alert
+        showToast(isNew 
+          ? `🎉 Đã quét QR! Nhận thành công thẻ "${card.name}" vào Bộ sưu tập số.`
+          : `⚡ Thẻ "${card.name}" đã được thu thập từ trước trong Bộ sưu tập.`
+        );
+        
+        // Open card details immediately
+        inspector.open(card);
+        
+        // Burst stars at the viewport center
+        triggerCenterSparkles(card.rarity);
+        if (card.rarity === "SSR" || card.rarity === "SR") {
+          synth.playRareChime();
+        } else {
+          synth.playFlip();
+        }
+
+        // Clean up URL search parameter so reloading won't trigger scan again
+        const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+        window.history.replaceState({ path: cleanUrl }, '', cleanUrl);
+      }, 1000);
+    }
+  }
+}
+
+
+// 8. INITIALIZATION
 document.addEventListener("DOMContentLoaded", () => {
   // Clear any loading indicator
   const loader = document.getElementById("global-loader");
@@ -1191,6 +1291,9 @@ document.addEventListener("DOMContentLoaded", () => {
   album.init();
   gacha.init();
   inspector.init();
+  
+  // Real-time scan detection from physical QR code
+  detectScanParameter();
 
   // Gentle wake synthesized sound on click to start Audio Context
   document.body.addEventListener("click", () => {
